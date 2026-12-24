@@ -17,7 +17,7 @@ on:
 env:
   GH_PAT: ${{ secrets.GH_PAT }}
   UPSTREAM_REPO: LoopKit/LoopWorkspace
-  UPSTREAM_BRANCH: ${{ github.ref_name }} # branch on upstream repository to sync from (replace with specific branch name if needed)
+  UPSTREAM_BRANCH: dev # Sara's Pancreas branches: never auto-synced (custom code); update manually
   TARGET_BRANCH: ${{ github.ref_name }} # target branch on fork to be kept in sync
   FASTLANE_SKIP_UPDATE_CHECK: true
 
@@ -163,7 +163,7 @@ jobs:
       - name: Sync upstream changes
         if: | # do not run the upstream sync action on the upstream repository
           steps.workflow-permission.outputs.has_permission == 'true' &&
-          vars.SCHEDULED_SYNC != 'false' && github.repository_owner != 'LoopKit'
+          vars.SCHEDULED_SYNC != 'false' && github.repository_owner != 'LoopKit' && !startsWith(github.ref_name, 'pancreas') && github.ref_name != 'friend'
         id: sync
         uses: aormsby/Fork-Sync-With-Upstream-action@v3.4.2
         with:
