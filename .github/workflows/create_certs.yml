@@ -21,7 +21,7 @@ jobs:
   create_certs:
     name: Certificates
     needs: validate
-    runs-on: xcode-27
+    runs-on: ubuntu-26.04
     outputs:
       new_certificate_needed: ${{ steps.set_output.outputs.new_certificate_needed }}
 
@@ -31,20 +31,19 @@ jobs:
       - name: Checkout Repo
         uses: actions/checkout@v5
 
-      # Patch Fastlane Match    not print tables
-      - name: Patch Match Tables
-        run: |
-          TABLE_PRINTER_PATH=$(ruby -e 'puts Gem::Specification.find_by_name("fastlane").gem_dir')/match/lib/match/table_printer.rb
-          if [ -f "$TABLE_PRINTER_PATH" ]; then
-            sed -i "" "/puts(Terminal::Table.new(params))/d" "$TABLE_PRINTER_PATH"
-          else
-            echo "table_printer.rb not found"
-            exit 1
-          fi
+      # These steps only talk to Apple and GitHub, so they do not need a Mac
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
 
       # Install project dependencies
       - name: Install Project Dependencies
         run: bundle install
+
+      # Keep account details out of the public log
+      - name: Patch Match Tables
+        run: sed -i "/puts(Terminal::Table.new(params))/d" "$(bundle show fastlane)/match/lib/match/table_printer.rb"
 
       # Create or update Distribution certificate and provisioning profiles
       - name: Check and create or update Distribution certificate and profiles if needed
