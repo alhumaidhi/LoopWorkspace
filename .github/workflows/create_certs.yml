@@ -11,6 +11,11 @@ env:
   FASTLANE_ISSUER_ID: ${{ secrets.FASTLANE_ISSUER_ID }}
   FASTLANE_KEY: ${{ secrets.FASTLANE_KEY }}
   FASTLANE_SKIP_UPDATE_CHECK: true
+  # Match-Secrets commits need a name on Linux runners
+  GIT_AUTHOR_NAME: ${{ github.repository_owner }}
+  GIT_AUTHOR_EMAIL: ${{ github.repository_owner }}@users.noreply.github.com
+  GIT_COMMITTER_NAME: ${{ github.repository_owner }}
+  GIT_COMMITTER_EMAIL: ${{ github.repository_owner }}@users.noreply.github.com
 
 jobs:
   validate:
