@@ -221,4 +221,6 @@ jobs:
           runner=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs" -q '.jobs[] | select(.name=="Build") | .runner_name // ""')
           if [ -n "$runner" ]; then echo "The build had a Mac ($runner), so this is a real error."; exit 0; fi
           if [ "$ATTEMPT" -ge 24 ]; then echo "::error::No Mac was free after 24 tries."; exit 1; fi
+          # GitHub sometimes switches this workflow off between tries
+          gh workflow enable build_loop.yml --repo "$GITHUB_REPOSITORY" || true
           gh workflow run build_loop.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f attempt=$((ATTEMPT + 1))
