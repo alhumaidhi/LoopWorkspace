@@ -23,6 +23,12 @@ DEVICE_NAME = ENV["DEVICE_NAME"]
 DEVICE_ID = ENV["DEVICE_ID"]
 ENV["FASTLANE_XCODEBUILD_SETTINGS_TIMEOUT"] = "120"
 
+# The certificate steps run on Linux, where fastlane stops because it finds no Xcode.
+# They only ask for the Xcode version to pick a folder, so answer that check here.
+unless FastlaneCore::Helper.mac?
+  FastlaneCore::Helper.define_singleton_method(:xcode_at_least?) { |*_args| true }
+end
+
 # Reads the per-app suffix from LoopFollowDisplayNameConfig.xcconfig so the same
 # Fastfile produces the correct bundle identifiers in every sister repository
 # (LoopFollow, LoopFollow_Second, LoopFollow_Third) without per-repo edits.
