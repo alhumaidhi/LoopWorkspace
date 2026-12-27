@@ -175,12 +175,13 @@ final class SusuData: ObservableObject {
         }
         next.carbsToday = meals.filter { $0.date >= midnight && $0.date <= nowTime }.reduce(0) { $0 + $1.value }
 
-        // Loop sends its settings with `loopSettings`; the starter profile that
-        // Nightscout makes for a new site has none and must not be used.
+        // Either Loop sent its settings or someone entered them on the site by
+        // hand. The starter profile Nightscout makes for a new site is neither.
         let profile = ProfileManager.shared
         next.closedLoop = profile.loopDosingEnabled
-        next.hasLoopSettings = profile.loopDosingEnabled != nil
-            && !profile.isfSchedule.isEmpty && !profile.carbRatioSchedule.isEmpty && !profile.basalSchedule.isEmpty
+        next.hasLoopSettings = !profile.isfSchedule.isEmpty && !profile.carbRatioSchedule.isEmpty
+            && !profile.basalSchedule.isEmpty
+            && (profile.loopDosingEnabled != nil || !Self.isStarterProfile(profile))
 
         generation += 1
         let current = generation
@@ -236,6 +237,13 @@ final class SusuData: ObservableObject {
                 self.snapshot = done
             }
         }
+    }
+
+    private static func isStarterProfile(_ profile: ProfileManager) -> Bool {
+        profile.isfSchedule.count == 1 && profile.carbRatioSchedule.count == 1 && profile.basalSchedule.count == 1
+            && profile.carbRatioSchedule[0].value == 30
+            && profile.basalSchedule[0].value == 0.1
+            && abs(profile.isfSchedule[0].value.doubleValue(for: .milligramsPerDeciliter) - 100) < 0.01
     }
 
     private static func factor(at time: TimeInterval, in overrides: [LoopInsulinActivity.Override]) -> Double {
