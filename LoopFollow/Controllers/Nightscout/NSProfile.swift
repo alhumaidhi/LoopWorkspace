@@ -5,29 +5,17 @@ import Foundation
 
 struct NSProfile: Decodable {
     struct Store: Decodable {
-        struct BasalEntry: Decodable {
+        /// One row of a schedule.
+        struct ScheduleEntry: Decodable {
             let value: Double
             let time: String
             let timeAsSeconds: Double
         }
 
-        struct SensEntry: Decodable {
-            let value: Double
-            let time: String
-            let timeAsSeconds: Double
-        }
-
-        struct CarbRatioEntry: Decodable {
-            let value: Double
-            let time: String
-            let timeAsSeconds: Double
-        }
-
-        struct TargetEntry: Decodable {
-            let value: Double
-            let time: String
-            let timeAsSeconds: Double
-        }
+        typealias BasalEntry = ScheduleEntry
+        typealias SensEntry = ScheduleEntry
+        typealias CarbRatioEntry = ScheduleEntry
+        typealias TargetEntry = ScheduleEntry
 
         let basal: [BasalEntry]
         let sens: [SensEntry]
@@ -145,5 +133,32 @@ extension NSProfile {
         scheduledSwitches = try container.decodeIfPresent(LenientDecoded<[LenientDecoded<ScheduledProfileSwitch>]>.self, forKey: .scheduledSwitches)
         scheduledSwitchesFingerprint = try? container.decodeIfPresent(String.self, forKey: .scheduledSwitchesFingerprint)
         profileFingerprints = try? container.decodeIfPresent([String: String].self, forKey: .profileFingerprints)
+    }
+}
+
+extension NSProfile.Store.ScheduleEntry {
+    private enum CodingKeys: String, CodingKey {
+        case value, time, timeAsSeconds
+    }
+
+    /// Rows added in the Nightscout profile editor have no `timeAsSeconds`, and
+    /// may hold their numbers as text; the seconds then come from `time`.
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+
+        func number(_ key: CodingKeys) -> Double? {
+            if let number = try? container.decode(Double.self, forKey: key) { return number }
+            return (try? container.decode(String.self, forKey: key)).flatMap { Double($0) }
+        }
+
+        let time = try container.decode(String.self, forKey: .time)
+        guard let value = number(.value) else {
+            throw DecodingError.dataCorruptedError(forKey: .value, in: container, debugDescription: "Not a number")
+        }
+        let parts = time.split(separator: ":").compactMap { Double($0) }
+        guard let seconds = number(.timeAsSeconds) ?? (parts.count >= 2 ? parts[0] * 3600 + parts[1] * 60 : nil) else {
+            throw DecodingError.dataCorruptedError(forKey: .time, in: container, debugDescription: "Not a time of day")
+        }
+        self.init(value: value, time: time, timeAsSeconds: seconds)
     }
 }
