@@ -34,9 +34,9 @@ private struct LoopAxes: ViewModifier {
             .chartXAxis {
                 AxisMarks(values: .stride(by: .hour, count: hourStep)) { value in
                     AxisGridLine()
-                    if showsTimes, let date = value.as(Date.self) {
+                    if showsTimes, let date = value.as(Date.self), hasRoom(for: date) {
                         AxisValueLabel {
-                            Text(MahaFormat.clock(date)).font(.footnote)
+                            Text(MahaFormat.clock(date)).font(.footnote).lineLimit(1).fixedSize()
                         }
                     }
                 }
@@ -48,13 +48,20 @@ private struct LoopAxes: ViewModifier {
                         if let number = value.as(Double.self) {
                             Text(Self.label(number))
                                 .font(.footnote)
-                                .frame(width: 34, alignment: .leading)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.7)
+                                .frame(width: 36, alignment: .leading)
                         }
                     }
                 }
             }
             // Time runs left to right here, as in Loop, on a right-to-left screen.
             .environment(\.layoutDirection, .leftToRight)
+    }
+
+    /// The label sits to the right of its line, so one near the edge would be cut off.
+    private func hasRoom(for date: Date) -> Bool {
+        span.end.timeIntervalSince(date) > span.end.timeIntervalSince(span.start) * 0.13
     }
 
     static func label(_ value: Double) -> String {
@@ -209,6 +216,9 @@ struct GlucoseChangeChart: View {
         }
     }
 
+    private var top: Double { max(20, (bars.map(\.value).max() ?? 0) * 1.15) }
+    private var bottom: Double { min(-5, (bars.map(\.value).min() ?? 0) * 1.15) }
+
     var body: some View {
         Chart {
             ForEach(bars) { bar in
@@ -220,6 +230,7 @@ struct GlucoseChangeChart: View {
             }
             RuleMark(y: .value("z", 0.0)).foregroundStyle(Color.secondary.opacity(0.5))
         }
+        .chartYScale(domain: bottom ... top)
         .loopAxes(span, showsTimes: true, hourStep: 2)
     }
 }
