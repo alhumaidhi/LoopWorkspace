@@ -22,7 +22,7 @@ final class SnoozerViewModel: ObservableObject {
             .sink { [weak self] alarm in
                 self?.activeAlarm = alarm
                 if let a = alarm {
-                    self?.alarmTitle = Observable.shared.currentAlarmTitleOverride.value ?? a.name
+                    self?.alarmTitle = Observable.shared.currentAlarmTitleOverride.value.map(ar) ?? ar(a.name)
                     self?.snoozeUnits = a.snoozeDuration
                     self?.timeUnitLabel = a.type.snoozeTimeUnit.label
                 }
@@ -32,7 +32,7 @@ final class SnoozerViewModel: ObservableObject {
             .receive(on: DispatchQueue.main)
             .sink { [weak self] title in
                 guard let self, let alarm = self.activeAlarm else { return }
-                self.alarmTitle = title ?? alarm.name
+                self.alarmTitle = title.map(ar) ?? ar(alarm.name)
             }
             .store(in: &cancellables)
         if let alarm = activeAlarm {

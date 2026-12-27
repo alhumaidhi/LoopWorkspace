@@ -45,8 +45,8 @@ struct AlarmBGSection: View {
 
     var body: some View {
         Section(
-            header: header.map(Text.init),
-            footer: footer.map(Text.init)
+            header: header.map { Text(ar($0)) },
+            footer: footer.map { Text(ar($0)) }
         ) {
             BGPicker(
                 title: title,

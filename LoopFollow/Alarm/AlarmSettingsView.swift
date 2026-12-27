@@ -49,11 +49,7 @@ struct AlarmSettingsView: View {
             Form {
                 Section(
                     header: Text("Snooze & Mute Options"),
-                    footer: Text("""
-                    “Snooze All” disables every alarm. \
-                    “Mute All” silences phone sounds but still vibrates \
-                    and shows iOS notifications.
-                    """)
+                    footer: Text("«إسكات الكل» يوقف كل التنبيهات. «كتم الصوت» يوقف الصوت بس، ويبقى الاهتزاز والإشعار.")
                 ) {
                     Toggle("All Alerts Snoozed", isOn: Binding(
                         get: {
@@ -120,9 +116,9 @@ struct AlarmSettingsView: View {
 
                 Section(
                     header: Text("Day / Night Schedule"),
-                    footer: Text("Pick when your day period begins and when your night period begins. " +
+                    footer: Text(ar("Pick when your day period begins and when your night period begins. " +
                         "Any time from your Day-starts time up until your Night-starts time will count as day; " +
-                        "from Night-starts until the next Day-starts will count as night.")
+                        "from Night-starts until the next Day-starts will count as night."))
                 ) {
                     DatePicker(
                         "Day starts",

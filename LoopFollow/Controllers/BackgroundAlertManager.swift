@@ -40,7 +40,7 @@ class BackgroundAlertManager {
     private var isAlertScheduled: Bool = false
 
     /// Title prefix for all background refresh notifications.
-    private let notificationTitlePrefix = "LoopFollow Background Refresh"
+    private let notificationTitlePrefix = "تطبيق سوسو متوقف"
 
     /// Timestamp of the last scheduled background alert.
     private var lastScheduleDate: Date?
@@ -87,22 +87,22 @@ class BackgroundAlertManager {
                 identifier: BackgroundAlertIdentifier.sixMin.rawValue,
                 timeInterval: BackgroundAlertDuration.sixMinutes.rawValue,
                 body: isBluetoothActive
-                    ? "App inactive for 6 minutes. Verify Bluetooth connectivity."
-                    : "App inactive for 6 minutes. Open to resume."
+                    ? "التطبيق متوقف من 6 دقيقة. تأكدي من البلوتوث."
+                    : "التطبيق متوقف من 6 دقيقة. افتحيه عشان يكمل."
             ),
             BackgroundAlert(
                 identifier: BackgroundAlertIdentifier.twelveMin.rawValue,
                 timeInterval: BackgroundAlertDuration.twelveMinutes.rawValue,
                 body: isBluetoothActive
-                    ? "App inactive for 12 minutes. Verify Bluetooth connectivity."
-                    : "App inactive for 12 minutes. Open to resume."
+                    ? "التطبيق متوقف من 12 دقيقة. تأكدي من البلوتوث."
+                    : "التطبيق متوقف من 12 دقيقة. افتحيه عشان يكمل."
             ),
             BackgroundAlert(
                 identifier: BackgroundAlertIdentifier.eighteenMin.rawValue,
                 timeInterval: BackgroundAlertDuration.eighteenMinutes.rawValue,
                 body: isBluetoothActive
-                    ? "App inactive for 18 minutes. Verify Bluetooth connectivity."
-                    : "App inactive for 18 minutes. Open to resume."
+                    ? "التطبيق متوقف من 18 دقيقة. تأكدي من البلوتوث."
+                    : "التطبيق متوقف من 18 دقيقة. افتحيه عشان يكمل."
             ),
         ]
 

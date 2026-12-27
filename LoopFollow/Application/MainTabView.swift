@@ -6,19 +6,13 @@ import SwiftUI
 struct MainTabView: View {
     @ObservedObject private var selectedTab = Observable.shared.selectedTabIndex
     @ObservedObject private var appearanceMode = Storage.shared.appearanceMode
-    @ObservedObject private var homePosition = Storage.shared.homePosition
-    @ObservedObject private var alarmsPosition = Storage.shared.alarmsPosition
-    @ObservedObject private var remotePosition = Storage.shared.remotePosition
-    @ObservedObject private var nightscoutPosition = Storage.shared.nightscoutPosition
-    @ObservedObject private var snoozerPosition = Storage.shared.snoozerPosition
-    @ObservedObject private var statisticsPosition = Storage.shared.statisticsPosition
-    @ObservedObject private var treatmentsPosition = Storage.shared.treatmentsPosition
     @ObservedObject private var activeBanner = Observable.shared.activeBanner
 
     @State private var showOnboarding = false
 
-    private var orderedItems: [TabItem] {
-        Storage.shared.orderedTabBarItems()
+    init() {
+        // Navigation and tab bars take their direction when they are created.
+        UIView.appearance().semanticContentAttribute = .forceRightToLeft
     }
 
     var body: some View {
@@ -38,22 +32,20 @@ struct MainTabView: View {
 
     private var tabView: some View {
         TabView(selection: $selectedTab.value) {
-            ForEach(Array(orderedItems.prefix(4).enumerated()), id: \.element) { index, item in
-                tabContent(for: item)
-                    .tabItem {
-                        Label(item.displayName, systemImage: item.icon)
-                    }
-                    .tag(index)
-            }
-
-            NavigationStack {
-                MoreMenuView()
-            }
-            .tabItem {
-                Label("Menu", systemImage: "line.3.horizontal")
-            }
-            .tag(4)
+            MahaHomeView()
+                .tabItem { Label("الرئيسية", systemImage: "house") }
+                .tag(0)
+            AlarmsContainerView()
+                .tabItem { Label("التنبيهات", systemImage: "alarm") }
+                .tag(1)
+            SnoozerView()
+                .tabItem { Label("إسكات", systemImage: "bell.slash") }
+                .tag(2)
+            MahaSettingsView()
+                .tabItem { Label("الإعدادات", systemImage: "gearshape") }
+                .tag(3)
         }
+        .environment(\.layoutDirection, .rightToLeft)
         .preferredColorScheme(appearanceMode.value.colorScheme)
         .onAppear {
             // Start the data pipeline as soon as the UI appears, independent of
@@ -61,7 +53,9 @@ struct MainTabView: View {
             // have no MainViewController — and therefore no data fetching, alarms,
             // or background audio — until they manually opened Home. Tying it to
             // onAppear (not app launch) keeps it off the BG-only refresh path.
+            MahaSetup.run()
             MainViewController.bootstrap()
+            SusuData.shared.start()
 
             // Show the first-run onboarding once for everyone. Returning users
             // get a prominent Skip on the welcome screen.
@@ -90,28 +84,6 @@ struct MainTabView: View {
     private func requestNotificationsIfAlarmsEnabled() {
         if Storage.shared.alarms.value.contains(where: { $0.isEnabled }) {
             NotificationAuthorization.requestIfNeeded()
-        }
-    }
-
-    @ViewBuilder
-    private func tabContent(for item: TabItem) -> some View {
-        switch item {
-        case .home:
-            HomeContentView()
-        case .alarms:
-            AlarmsContainerView()
-        case .remote:
-            RemoteContentView()
-        case .nightscout:
-            NightscoutContentView()
-        case .snoozer:
-            SnoozerView()
-        case .treatments:
-            TreatmentsView()
-        case .stats:
-            NavigationStack {
-                AggregatedStatsContentView(mainViewController: MainViewController.shared)
-            }
         }
     }
 }

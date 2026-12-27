@@ -42,7 +42,7 @@ struct BGPicker: View {
                     .tag(v)
             }
         } label: {
-            Text(title)
+            Text(ar(title))
         }
     }
 }

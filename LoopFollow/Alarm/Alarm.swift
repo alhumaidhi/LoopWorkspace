@@ -269,7 +269,7 @@ struct Alarm: Identifiable, Codable, Equatable {
             }
         }()
 
-        AlarmManager.shared.sendNotification(title: titleOverride ?? type.rawValue, body: notificationBody, actionTitle: snoozeDuration == 0 ? "Acknowledge" : "Snooze")
+        AlarmManager.shared.sendNotification(title: ar(titleOverride ?? type.rawValue), body: notificationBody, actionTitle: ar(snoozeDuration == 0 ? "Acknowledge" : "Snooze"))
 
         if playSound {
             AlarmSound.setSoundFile(soundFile)

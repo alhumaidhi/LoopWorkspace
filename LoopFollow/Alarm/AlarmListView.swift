@@ -149,7 +149,7 @@ struct AlarmListView: View {
                 )
 
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(alarm.name)
+                    Text(ar(alarm.name))
                         .foregroundColor(.primary)
 
                     if let until = alarm.snoozedUntil, until > now {

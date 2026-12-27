@@ -40,7 +40,8 @@ extension MainViewController {
                     date: Double(dateTimeStamp),
                     sgv: Int(sgv.sgv + Double(offset)),
                     absorptionTime: absorptionTime,
-                    detail: Treatment.historyEntries(from: currentEntry, date: dateTimeStamp) { Int(sgv.sgv) }.carb
+                    detail: Treatment.historyEntries(from: currentEntry, date: dateTimeStamp) { Int(sgv.sgv) }.carb,
+                    foodType: currentEntry["foodType"] as? String
                 )
                 carbData.append(dot)
             }

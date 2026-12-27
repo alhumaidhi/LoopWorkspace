@@ -50,3 +50,11 @@ extension AlarmType {
         }
     }
 }
+
+extension AlarmType {
+    /// The alarms offered when adding one in the Arabic app.
+    static let mahaChoices: [AlarmType] = [
+        .low, .high, .fastDrop, .fastRise, .missedReading, .temporary,
+        .iob, .cob, .notLooping, .pump, .pumpBattery, .battery, .sensorChange, .pumpChange,
+    ]
+}

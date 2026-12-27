@@ -89,11 +89,11 @@ struct AlarmEnumMenuPicker<E: CaseIterable & Hashable & DayNightDisplayable>: Vi
 
     var body: some View {
         HStack {
-            Text(title)
+            Text(ar(title))
             Spacer()
             Picker("", selection: $selection) {
                 ForEach(allowed, id: \.self) { opt in
-                    Text(opt.displayName).tag(opt)
+                    Text(ar(opt.displayName)).tag(opt)
                 }
             }
             // if the current selection became invalid, snap to the first allowed

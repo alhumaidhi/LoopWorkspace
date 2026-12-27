@@ -19,9 +19,9 @@ enum TimeUnit {
     /// A user-facing label
     var label: String {
         switch self {
-        case .minute: return "min"
-        case .hour: return "hours"
-        case .day: return "days"
+        case .minute: return "دقيقة"
+        case .hour: return "ساعة"
+        case .day: return "يوم"
         case .none: return "none"
         }
     }

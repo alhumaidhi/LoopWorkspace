@@ -16,7 +16,8 @@ struct AddAlarmSheet: View {
     private func matches(_ type: AlarmType) -> Bool {
         let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !query.isEmpty else { return true }
-        return type.rawValue.localizedCaseInsensitiveContains(query)
+        return ar(type.rawValue).localizedCaseInsensitiveContains(query)
+            || type.rawValue.localizedCaseInsensitiveContains(query)
             || type.blurb.localizedCaseInsensitiveContains(query)
             || type.group.rawValue.localizedCaseInsensitiveContains(query)
     }
@@ -26,9 +27,9 @@ struct AddAlarmSheet: View {
             ScrollView {
                 LazyVGrid(columns: columns, spacing: 16) {
                     ForEach(AlarmType.Group.allCases, id: \.self) { group in
-                        let types = AlarmType.allCases.filter { $0.group == group && matches($0) }
+                        let types = AlarmType.mahaChoices.filter { $0.group == group && matches($0) }
                         if !types.isEmpty {
-                            Section(header: Text(group.rawValue)
+                            Section(header: Text(ar(group.rawValue))
                                 .font(.headline)
                                 .frame(maxWidth: .infinity, alignment: .leading)
                                 .padding(.horizontal, 4)
@@ -44,7 +45,7 @@ struct AddAlarmSheet: View {
                 }
                 .padding()
 
-                if !AlarmType.allCases.contains(where: matches) {
+                if !AlarmType.mahaChoices.contains(where: matches) {
                     VStack(spacing: 8) {
                         Image(systemName: "magnifyingglass")
                             .font(.largeTitle)

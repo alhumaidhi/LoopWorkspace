@@ -13,7 +13,7 @@ struct AlarmGeneralSection: View {
         ) {
             HStack {
                 Text("Name")
-                TextField("Alarm Name", text: $alarm.name)
+                TextField("Alarm Name", text: Binding(get: { ar(alarm.name) }, set: { alarm.name = $0 }))
                     .multilineTextAlignment(.trailing)
                     .textFieldStyle(.plain)
                     .foregroundColor(.secondary)

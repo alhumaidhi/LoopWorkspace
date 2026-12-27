@@ -20,7 +20,7 @@ struct SensorAgeAlarmEditor: View {
     var body: some View {
         Group {
             InfoBanner(
-                text: "Warn me before the sensor’s \(lifetimeDays)-day change-over.",
+                text: "ينبهك قبل موعد تغيير الحساس (كل \(lifetimeDays) يوم).",
                 alarmType: alarm.type
             )
 
@@ -39,8 +39,7 @@ struct SensorAgeAlarmEditor: View {
 
             AlarmStepperSection(
                 header: "Early Reminder",
-                footer: "Number of hours before the \(lifetimeDays)-day mark that the alert " +
-                    "will fire.",
+                footer: "كم ساعة قبل موعد التغيير يجيك التنبيه.",
                 title: "Reminder Time",
                 range: 1 ... 24,
                 step: 1,

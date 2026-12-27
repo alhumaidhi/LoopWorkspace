@@ -47,6 +47,7 @@ extension MainViewController {
         var absorptionTime: Int
         /// The Treatments list entry this dot opens.
         var detail: Treatment? = nil
+        var foodType: String? = nil
     }
 
     func clearOldTempBasal() {

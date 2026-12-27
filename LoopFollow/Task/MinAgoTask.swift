@@ -39,7 +39,7 @@ extension MainViewController {
         }
 
         let formattedDuration = formatter.string(from: secondsAgo) ?? ""
-        let minAgoDisplayText = formattedDuration + " min ago"
+        let minAgoDisplayText = "قبل " + formattedDuration + " د"
 
         // Update UI only if the display text has changed
         if minAgoDisplayText != Observable.shared.minAgoText.value {

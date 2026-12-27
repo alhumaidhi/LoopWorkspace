@@ -25,7 +25,7 @@ struct InfoBanner: View {
                 .font(.title3)
                 .foregroundColor(iconColour)
 
-            Text(text)
+            Text(ar(text))
                 .font(.callout)
                 .fixedSize(horizontal: false, vertical: true)
         }

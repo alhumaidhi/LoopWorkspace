@@ -90,16 +90,16 @@ struct AlarmStepperSection: View {
 
     var body: some View {
         Section(
-            header: header.map(Text.init),
-            footer: footer.map(Text.init)
+            header: header.map { Text(ar($0)) },
+            footer: footer.map { Text(ar($0)) }
         ) {
             Stepper(value: nonOptional, in: range, step: step) {
                 HStack {
-                    Text(title)
+                    Text(ar(title))
                     Spacer()
                     Text(
                         String(format: "%.\(decimalPlaces)f", nonOptional.wrappedValue) +
-                            (unitLabel.map { " \($0)" } ?? "")
+                            (unitLabel.map { " \(ar($0))" } ?? "")
                     )
                     .foregroundColor(.secondary)
                 }

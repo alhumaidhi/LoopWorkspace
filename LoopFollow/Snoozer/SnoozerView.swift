@@ -139,7 +139,7 @@ struct SnoozerView: View {
 
                         // Snooze button anchored to tab bar edge (bottom of VStack)
                         Button(action: vm.snoozeTapped) {
-                            Text(vm.snoozeUnits == 0 ? "Acknowledge" : "Snooze")
+                            Text(ar(vm.snoozeUnits == 0 ? "Acknowledge" : "Snooze"))
                                 .font(.system(size: 30, weight: .bold))
                                 .frame(maxWidth: .infinity, minHeight: 60)
                                 .background(Color.orange)
@@ -370,7 +370,7 @@ struct SnoozerView: View {
                         }.buttonStyle(.plain)
 
                         Button(action: { adjustSnooze(byMinutes: -30) }) {
-                            Text("− 30m").bold()
+                            Text("− 30 د").bold()
                                 .frame(minWidth: 76, minHeight: controlH)
                                 .background(Color.white.opacity(0.12))
                                 .foregroundColor(.white)
@@ -378,7 +378,7 @@ struct SnoozerView: View {
                         }.buttonStyle(.plain)
 
                         Button(action: { adjustSnooze(byMinutes: +30) }) {
-                            Text("+ 30m").bold()
+                            Text("+ 30 د").bold()
                                 .frame(minWidth: 76, minHeight: controlH)
                                 .background(Color.white.opacity(0.12))
                                 .foregroundColor(.white)
@@ -445,7 +445,7 @@ struct SnoozerView: View {
 
                     HStack(spacing: 12) {
                         Button(action: { adjustSnooze(byMinutes: -30) }) {
-                            Text("− 30m").font(.title3).bold()
+                            Text("− 30 د").font(.title3).bold()
                                 .frame(minWidth: 90, minHeight: 44)
                                 .background(Color.white.opacity(0.12))
                                 .foregroundColor(.white)
@@ -453,7 +453,7 @@ struct SnoozerView: View {
                         }.buttonStyle(.plain)
 
                         Button(action: { adjustSnooze(byMinutes: +30) }) {
-                            Text("+ 30m").font(.title3).bold()
+                            Text("+ 30 د").font(.title3).bold()
                                 .frame(minWidth: 90, minHeight: 44)
                                 .background(Color.white.opacity(0.12))
                                 .foregroundColor(.white)

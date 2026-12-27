@@ -193,7 +193,7 @@ class AlarmManager {
         }
 
         if !hubDrives, isLatestReadingRecent, Storage.shared.persistentNotification.value, !alarmTriggered, let latestDate = data.bgReadings.last?.date, latestDate > Storage.shared.persistentNotificationLastBGTime.value {
-            sendNotification(title: "Latest BG")
+            sendNotification(title: ar("Latest BG"))
             Storage.shared.persistentNotificationLastBGTime.value = now
         }
     }
@@ -257,10 +257,10 @@ class AlarmManager {
     /// replaces the whole set. "category" carries the snooze action of the app's and
     /// LF Hub's alarms, titled for the latest alarm; "lfhub-ack" carries the Acknowledge
     /// action of LF Hub's alarms whose snooze duration is 0.
-    static func registerNotificationCategories(snoozeTitle: String = "Snooze") {
-        let openApp = UNNotificationAction(identifier: "OPEN_APP_ACTION", title: "Open App", options: .foreground)
+    static func registerNotificationCategories(snoozeTitle: String = ar("Snooze")) {
+        let openApp = UNNotificationAction(identifier: "OPEN_APP_ACTION", title: ar("Open App"), options: .foreground)
         let snooze = UNNotificationAction(identifier: "snooze", title: snoozeTitle, options: [])
-        let acknowledge = UNNotificationAction(identifier: "snooze", title: "Acknowledge", options: [])
+        let acknowledge = UNNotificationAction(identifier: "snooze", title: ar("Acknowledge"), options: [])
         UNUserNotificationCenter.current().setNotificationCategories([
             UNNotificationCategory(identifier: BackgroundAlertIdentifier.categoryIdentifier, actions: [openApp], intentIdentifiers: [], options: []),
             UNNotificationCategory(identifier: "category", actions: [snooze], intentIdentifiers: [], options: []),

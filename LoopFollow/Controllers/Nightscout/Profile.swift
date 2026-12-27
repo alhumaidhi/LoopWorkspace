@@ -9,13 +9,14 @@ extension MainViewController {
         let formatter = ISO8601DateFormatter()
         formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
         let parameters: [String: String] = [
-            "count": "1",
+            "count": "10",
             "find[startDate][$lte]": formatter.string(from: Date().addingTimeInterval(60)),
         ]
         NightscoutUtils.executeRequest(eventType: .profile, parameters: parameters, hubPart: .profile) { (result: Result<[NSProfile], Error>) in
             switch result {
             case let .success(profiles):
-                guard let profileData = profiles.first else {
+                // A new Nightscout site starts with a made-up profile; Loop's own has loopSettings.
+                guard let profileData = profiles.first(where: { $0.loopSettings != nil }) ?? profiles.first else {
                     LogManager.shared.log(category: .nightscout, message: "webLoadNSProfile, no profile records returned")
                     return
                 }

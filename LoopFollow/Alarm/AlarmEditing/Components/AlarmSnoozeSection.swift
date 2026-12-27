@@ -37,14 +37,8 @@ struct AlarmSnoozeSection: View {
 
     var body: some View {
         Section(
-            header: Text("SNOOZE"),
-            footer: Text(
-                """
-                “Default Snooze” controls the default value for how long the alert stays quiet after you press Snooze. \
-                "A snooze duration of 0 means the alarm is acknowledged (silenced), and will alert again next time the condition applies, without time limitation. " \
-                Toggle “Snoozed” to mute this alarm right now.
-                """
-            )
+            header: Text("الإسكات"),
+            footer: Text("المدة الافتراضية هي كم يسكت التنبيه بعد ما تضغطين إسكات. إذا كانت 0 يسكت لين يتكرر السبب. فعلي «مسكت» عشان توقفين هذا التنبيه الآن.")
         ) {
             Stepper(
                 value: defaultSnoozeBinding,

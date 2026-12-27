@@ -626,7 +626,7 @@ class MainViewController: UIViewController, UNUserNotificationCenterDelegate {
     @objc func refresh() {
         LogManager.shared.log(category: .general, message: "Refreshing")
 
-        Observable.shared.minAgoText.value = "Refreshing"
+        Observable.shared.minAgoText.value = "يتم التحديث"
         scheduleAllTasks()
         NightscoutSocketManager.shared.connectIfNeeded()
 

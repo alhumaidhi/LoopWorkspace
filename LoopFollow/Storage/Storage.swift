@@ -339,6 +339,7 @@ class Storage {
 
     /// Get items ordered by their position in the tab bar (positions 1-4)
     func orderedTabBarItems() -> [TabItem] {
-        TabPosition.customizablePositions.compactMap { tabItem(at: $0) }
+        // The Arabic app has fixed tabs; the order matches MainTabView's tags.
+        [.home, .alarms, .snoozer]
     }
 }
