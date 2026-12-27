@@ -32,6 +32,8 @@ struct SusuSnapshot {
 
     enum Reservoir: Equatable {
         case units(Double)
+        /// The pod leaves its volume out of many reports; this is the last one it gave.
+        case last(Double, Date)
         case aboveLimit
         case unknown
     }
@@ -154,6 +156,8 @@ final class SusuData: ObservableObject {
             next.reservoir = .units(units)
         } else if controller.latestPumpVolume != nil {
             next.reservoir = .aboveLimit
+        } else if let reading = Storage.shared.pumpReservoirCache.value?.reading {
+            next.reservoir = .last(reading.units, reading.date)
         }
 
         let midnight = Calendar.current.startOfDay(for: now).timeIntervalSince1970

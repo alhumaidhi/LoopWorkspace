@@ -88,7 +88,9 @@ struct MahaHomeView: View {
             }
             .padding(.vertical, 10)
             .contentShape(Rectangle())
-            .overlay(alignment: .top) { Divider() }
+            .overlay(alignment: .top) {
+                Rectangle().fill(Color(.separator)).frame(height: 0.5)
+            }
         }
         .buttonStyle(.plain)
     }
@@ -102,6 +104,7 @@ struct ViewOnlyLabel: View {
         }
         .font(.subheadline)
         .foregroundColor(.secondary)
+        .dynamicTypeSize(...DynamicTypeSize.large)
         .fixedSize()
     }
 }
@@ -120,7 +123,7 @@ struct StatusHeader: View {
                     .font(.subheadline)
                     .foregroundColor(.secondary)
             }
-            .frame(maxWidth: .infinity)
+            .frame(width: sideWidth)
 
             VStack(spacing: 2) {
                 HStack(alignment: .firstTextBaseline, spacing: 6) {
@@ -151,7 +154,6 @@ struct StatusHeader: View {
                     .foregroundColor(isStale ? .red : .secondary)
             }
             .frame(maxWidth: .infinity)
-            .layoutPriority(1)
 
             VStack(spacing: 6) {
                 Image(systemName: "drop.fill")
@@ -159,10 +161,21 @@ struct StatusHeader: View {
                     .foregroundColor(reservoirColor)
                     .frame(height: 40)
                 Text(reservoirText).font(.subheadline)
-                Text("المضخة").font(.subheadline).foregroundColor(.secondary)
+                Text(reservoirNote).font(.subheadline).foregroundColor(.secondary)
             }
-            .frame(maxWidth: .infinity)
+            .frame(width: sideWidth)
         }
+        .lineLimit(1)
+        .minimumScaleFactor(0.6)
+        // The numbers here are already large; more growth would push them off the row.
+        .dynamicTypeSize(...DynamicTypeSize.xLarge)
+    }
+
+    private let sideWidth: CGFloat = 92
+
+    private var reservoirNote: String {
+        if case let .last(_, date) = snapshot.reservoir { return MahaFormat.ago(date, now: now) }
+        return "المضخة"
     }
 
     /// The same limits Loop colors its circle by.
@@ -194,7 +207,7 @@ struct StatusHeader: View {
 
     private var reservoirText: String {
         switch snapshot.reservoir {
-        case let .units(units): return MahaFormat.whole(units) + " وحدة"
+        case let .units(units), let .last(units, _): return MahaFormat.whole(units) + " وحدة"
         case .aboveLimit: return "أكثر من 50"
         case .unknown: return "—"
         }
