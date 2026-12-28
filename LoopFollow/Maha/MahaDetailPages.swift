@@ -97,8 +97,8 @@ struct MahaInsulinPage: View {
             Section {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("الأنسولين النشط").font(.headline)
-                    ActiveChart(points: snapshot.iobHistory, color: MahaColor.insulin, span: span, minimumTop: 1)
-                        .frame(height: 130)
+                    ActiveChart(points: snapshot.iobHistory, color: MahaColor.insulin, span: span, minimumTop: 1, showsTimes: true)
+                        .frame(height: 150)
                     Text("ضخ الأنسولين").font(.headline)
                     DeliveryChart(snapshot: snapshot, span: span, showsTimes: true).frame(height: 130)
                 }

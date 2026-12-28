@@ -23,18 +23,18 @@ struct MahaHomeView: View {
                         .padding(.bottom, 14)
 
                     card(.glucose, title: "السكر", value: eventualText, valueColor: eventualColor) {
-                        GlucoseChart(snapshot: snapshot, span: span).frame(height: 170)
+                        GlucoseChart(snapshot: snapshot, span: span, showsTimes: true).frame(height: 190)
                     }
                     card(.insulin, title: "الأنسولين النشط", value: snapshot.iob.map(MahaFormat.units) ?? "—") {
-                        ActiveChart(points: snapshot.iobHistory, color: MahaColor.insulin, span: span, minimumTop: 1)
-                            .frame(height: 85)
+                        ActiveChart(points: snapshot.iobHistory, color: MahaColor.insulin, span: span, minimumTop: 1, showsTimes: true)
+                            .frame(height: 110)
                     }
-                    card(.insulin, title: "ضخ الأنسولين", value: "جرعات اليوم " + MahaFormat.units(snapshot.bolusToday)) {
-                        DeliveryChart(snapshot: snapshot, span: span).frame(height: 85)
+                    card(.insulin, title: "ضخ الأنسولين", value: "اليوم " + MahaFormat.units(snapshot.bolusToday)) {
+                        DeliveryChart(snapshot: snapshot, span: span, showsTimes: true).frame(height: 110)
                     }
                     card(.carbs, title: "الكارب النشط", value: snapshot.cob.map(MahaFormat.grams) ?? "—") {
                         ActiveChart(points: snapshot.cobHistory, color: MahaColor.carbs, span: span, minimumTop: 10, showsTimes: true)
-                            .frame(height: 105)
+                            .frame(height: 110)
                     }
                 }
                 .padding(.horizontal, 16)
@@ -77,8 +77,10 @@ struct MahaHomeView: View {
             VStack(spacing: 6) {
                 HStack {
                     Text(title).font(.title3.weight(.semibold)).foregroundColor(.primary)
+                        .lineLimit(1).minimumScaleFactor(0.7)
                     Spacer()
                     Text(value).font(.body).foregroundColor(valueColor)
+                        .lineLimit(1).minimumScaleFactor(0.7)
                     Image(systemName: "chevron.forward")
                         .font(.footnote.weight(.semibold))
                         .foregroundColor(Color(.tertiaryLabel))
@@ -171,7 +173,7 @@ struct StatusHeader: View {
         .dynamicTypeSize(...DynamicTypeSize.xLarge)
     }
 
-    private let sideWidth: CGFloat = 92
+    private let sideWidth: CGFloat = 84
 
     private var reservoirNote: String {
         if case let .last(_, date) = snapshot.reservoir { return MahaFormat.ago(date, now: now) }

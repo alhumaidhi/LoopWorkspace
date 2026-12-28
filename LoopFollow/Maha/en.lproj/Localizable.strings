@@ -235,3 +235,5 @@
 "Import Settings" = "نقل الإعدادات";
 "Import Settings from QR Code" = "نقل الإعدادات بالباركود";
 "Paste a Nightscout token. If your site needs one and you only have the API secret, paste that instead — LoopFollow can create a read-only token for you." = "هذا مربوط من قبل. لا تغيرينه إلا إذا انقطع الاتصال.";
+"Urgent low" = "انخفاض خطير";
+"Low glucose" = "سكر منخفض";
